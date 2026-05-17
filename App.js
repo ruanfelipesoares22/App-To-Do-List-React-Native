@@ -4,11 +4,11 @@ import EmojiPicker from 'react-native-emoji-chooser'; //emojiPicker
 import AsyncStorage from '@react-native-async-storage/async-storage';//Salva as preferencias
 import { LogBox } from 'react-native';//logbox para suprimir erros de log
 import { StatusBar } from 'expo-status-bar';//Status bar
-import { useState } from "react";
+import { useState } from "react";// usestate reaaact
 import {
     Keyboard, KeyboardAvoidingView, Platform,
     StyleSheet, Text, TextInput,
-    Modal, View, Pressable,ScrollView
+    Modal, View, Pressable, ScrollView
 } from 'react-native';
 
 LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
@@ -28,7 +28,7 @@ export default function App() {
     const [selectedEmoji, setSelectedEmoji] = useState("😀");
     const [emojiPickerAberto, setEmojiPickerAberto] = useState(false);
 
-    {/* Pegar data do dia e formatar */}
+    {/* Pegar data do dia e formatar */ }
     function getDataFormatada() {
         const data = new Date();
         const dia = data.getDate();
@@ -42,7 +42,7 @@ export default function App() {
         return `${dia} de ${mes} de ${ano}`;
     }
 
-    {/* Adicionar tarefa */}
+    {/* Adicionar tarefa */ }
     function adicionar() {
         if (!novaTarefa.trim()) return;
 
@@ -61,7 +61,7 @@ export default function App() {
         setModalVisivel(false);
     }
 
-    {/* Marcar a  tarefa como realizada */}
+    {/* Marcar a  tarefa como realizada */ }
     function mudarStatus(indiceTarefa) {
         const listaTarefaAtualizada = listaTarefas.map(tarefa => {
             if (tarefa.id === indiceTarefa) {
@@ -72,7 +72,7 @@ export default function App() {
         setListaTarefas(listaTarefaAtualizada);
     }
 
-    {/* Controla os checkbox das tarefas */}
+    {/* Controla os checkbox das tarefas */ }
     function renderTarefa(item) {
         return (
             <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 4 }}>
@@ -89,7 +89,7 @@ export default function App() {
             </View>
         );
     }
-    {/* Fechar modal ao clicar fora */}
+    {/* Fechar modal ao clicar fora */ }
     function fecharModal() {
         Keyboard.dismiss();
         setModalVisivel(false);
@@ -116,7 +116,7 @@ export default function App() {
             </View>
 
             <ScrollView
-                style={{ flex: 1},{ height: 100 }}
+                style={{ flex: 1 }, { height: 100 }}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
                 keyboardShouldPersistTaps="handled"
@@ -129,7 +129,7 @@ export default function App() {
                         : tarefasPendentes.map(item => (
                             <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 4 }}>
                                 {/* Checkbox da tarefa pendente*/}
-                                <Checkbox 
+                                <Checkbox
                                     value={item.feita}
                                     onValueChange={() => mudarStatus(item.id)}
                                 />
@@ -142,7 +142,7 @@ export default function App() {
                         ))
                     }
                 </View>
-            
+
                 {/* Seção Realizadas */}
                 <View style={styles.scRealizadas}>
                     <Text style={styles.titulo}>Realizadas</Text>
@@ -150,8 +150,8 @@ export default function App() {
                         ? <Text style={{ color: '#999' }}>Nenhuma tarefa concluída ainda.</Text>
                         : tarefasRealizadas.map(renderTarefa)
                     }
-                </View>           
-            </ScrollView>           
+                </View>
+            </ScrollView>
 
             {/* Botão flutuante. Trocada o onPress, porque por algum motivo estava salvando os inputs */}
             <Pressable style={styles.fab} onPress={() => {
@@ -160,7 +160,7 @@ export default function App() {
                 setSelectedEmoji("😀");
                 setEmojiPickerAberto(false);
                 setModalVisivel(true);
-            }}> 
+            }}>
                 <MaterialIcons name="add" size={38} color="#fff" />
             </Pressable>
 
@@ -198,19 +198,20 @@ export default function App() {
                                 {/* Linha emoji e categoria */}
                                 <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
 
-                                    {/* Coluna emoji */}
+                                    {/* emoji */}
                                     <View style={[styles.emojiCol, { flexDirection: 'column' }]}>
                                         <Text style={styles.titulo}>Emoji</Text>
                                         <Pressable onPress={() => {
                                             Keyboard.dismiss();
-                                            setEmojiPickerAberto(p => !p)}}>
+                                            setEmojiPickerAberto(p => !p)
+                                        }}>
                                             <Text style={{ fontSize: 28 }}>{selectedEmoji}</Text>
                                         </Pressable>
                                     </View>
 
-                                    {/* Coluna categoria */}
+                                    {/* categoria */}
                                     <View style={[styles.categoriaCol, { flexDirection: 'column' }]}>
-                                        <Text  style={styles.titulo}>Categoria</Text>
+                                        <Text style={styles.titulo}>Categoria</Text>
                                         <TextInput
                                             style={[styles.input, { marginVertical: 0 }]}
                                             placeholder="Estudos"
@@ -223,17 +224,17 @@ export default function App() {
 
                                 {/* Picker do emoji */}
                                 {emojiPickerAberto && (
-                                <View style={{ height: 180, overflow: 'hidden', borderRadius: 10}}>
-                                    <EmojiPicker
-                                    onSelect={emoji => {
-                                        setSelectedEmoji(emoji);      // atualiza o emoji 
-                                        setEmojiPickerAberto(false);  // fecha ao selecionar
-                                    }}
-                                    mode="light"
-                                    lang="en"
-                                    columnCount={8}
-                                    />
-                                </View>
+                                    <View style={{ height: 180, overflow: 'hidden', borderRadius: 10 }}>
+                                        <EmojiPicker
+                                            onSelect={emoji => {
+                                                setSelectedEmoji(emoji);      // atualiza o emoji 
+                                                setEmojiPickerAberto(false);  // fecha ao selecionar
+                                            }}
+                                            mode="light"
+                                            lang="en"
+                                            columnCount={8}
+                                        />
+                                    </View>
                                 )}
 
                             </View>
@@ -327,6 +328,9 @@ const styles = StyleSheet.create({
         padding: 16,
         borderRadius: 12,
         marginTop: 8,
+        width: 200,
+        height: 50,
+        alignSelf: 'center',
     },
     texto: {
         color: '#FFF',
